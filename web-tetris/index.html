@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetris Pro</title>
+    <meta name="description" content="A premium, glassmorphism Tetris web experience." />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="background-animation"></div>
+    <div class="app-container">
+      <header>
+        <h1 class="logo">TETRIS<span class="logo-accent">PRO</span></h1>
+      </header>
+      
+      <main class="game-container">
+        
+        <aside class="side-panel left-panel">
+          <div class="glass-panel next-panel">
+            <h2>HOLD</h2>
+            <canvas id="holdCanvas" width="120" height="120"></canvas>
+          </div>
+
+          <div class="glass-panel stat-panel">
+            <h2>SCORE</h2>
+            <div id="score" class="stat-value">0</div>
+          </div>
+          
+          <div class="glass-panel stat-panel">
+            <h2>LINES</h2>
+            <div id="lines" class="stat-value">0</div>
+          </div>
+          
+          <div class="glass-panel stat-panel">
+            <h2>LEVEL</h2>
+            <div id="level" class="stat-value">1</div>
+          </div>
+          
+          <div class="glass-panel controls-panel">
+            <h2>CONTROLS</h2>
+            <ul class="controls-list">
+              <li><span class="key">←</span> <span class="key">→</span> Move</li>
+              <li><span class="key">↑</span> Rotate</li>
+              <li><span class="key">↓</span> Soft Drop</li>
+              <li><span class="key">Space</span> Hard Drop</li>
+              <li><span class="key">C</span> Hold</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="board-wrapper glass-panel">
+          <canvas id="gameCanvas" width="300" height="600"></canvas>
+          
+          <div id="gameOverOverlay" class="overlay hidden">
+            <h2>GAME OVER</h2>
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <button id="restartBtn" class="primary-btn">PLAY AGAIN</button>
+          </div>
+          
+          <div id="startOverlay" class="overlay">
+            <h2>READY?</h2>
+            <button id="startBtn" class="primary-btn">START GAME</button>
+          </div>
+        </section>
+
+        <aside class="side-panel right-panel">
+          <div class="glass-panel next-panel">
+            <h2>NEXT</h2>
+            <canvas id="nextCanvas" width="120" height="120"></canvas>
+          </div>
+        </aside>
+
+      </main>
+    </div>
+    
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
